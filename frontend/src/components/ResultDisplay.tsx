@@ -73,14 +73,10 @@ export default function ResultDisplay({ result, isLoading }: ResultDisplayProps)
                   <div className="space-y-1 text-xs">
                     <div className="flex justify-between">
                       <span>Employed:</span>
-                      <span className="font-medium">{demographics.employed?.toLocaleString() || 0}</span>
+                      <span className="font-medium">
+                        {((demographics.employed / result.population) * 100).toFixed(1)}%
+                      </span>
                     </div>
-                    {demographics.unemployed !== null && demographics.unemployed !== undefined && (
-                      <div className="flex justify-between">
-                        <span>Unemployed:</span>
-                        <span className="font-medium">{demographics.unemployed?.toLocaleString() || 0}</span>
-                      </div>
-                    )}
                   </div>
                 </div>
               )}
