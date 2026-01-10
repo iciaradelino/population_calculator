@@ -2,7 +2,10 @@
  * api client for backend communication
  */
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+// in production (vercel), backend is at /api on same domain
+// in development, backend runs on port 8000
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 
+  (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:8000')
 
 export interface PopulationRequest {
   lat: number

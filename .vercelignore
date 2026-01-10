@@ -1,0 +1,14 @@
+backend/venv
+backend/__pycache__
+backend/**/__pycache__
+backend/data/*.gpkg
+backend/scripts
+frontend/node_modules
+frontend/.next
+.git
+.env
+.env.local
+*.pyc
+__pycache__
+docker-compose.yml
+

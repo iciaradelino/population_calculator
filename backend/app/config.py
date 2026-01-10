@@ -1,4 +1,5 @@
 from pydantic_settings import BaseSettings
+import os
 
 
 class Settings(BaseSettings):
@@ -8,8 +9,12 @@ class Settings(BaseSettings):
     ors_api_key: str = ""
     ors_base_url: str = "https://api.openrouteservice.org"
     
-    # cors settings
-    cors_origins: list[str] = ["http://localhost:3000"]
+    # cors settings - allow vercel domains in production
+    @property
+    def cors_origins(self) -> list[str]:
+        """get cors origins from environment or use defaults"""
+        origins_str = os.getenv("CORS_ORIGINS", "http://localhost:3000")
+        return [origin.strip() for origin in origins_str.split(",")]
     
     class Config:
         env_file = ".env"
