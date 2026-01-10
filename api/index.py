@@ -8,8 +8,9 @@ from pathlib import Path
 backend_path = Path(__file__).parent.parent / "backend"
 sys.path.insert(0, str(backend_path))
 
-from app.main import app
+from app.main import app as fastapi_app
+from mangum import Mangum
 
-# vercel expects a variable named 'app' or handler function
-handler = app
+# wrap fastapi app with mangum for serverless deployment
+handler = Mangum(fastapi_app, lifespan="off")
 
