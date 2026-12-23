@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     
     database_url: str = "postgresql://postgres:postgres@localhost:5432/population_db"
     ors_api_key: str = ""
-    ors_base_url: str = "https://api.openrouteservice.org"
+    ors_base_url: str = "https://api.heigit.org/openrouteservice"
     
     # cors settings - allow vercel domains in production
     @property
